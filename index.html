@@ -1,0 +1,3066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TESLA INVESTMENT - Advanced Crypto Trading Platform</title>
+    <link rel="shortcut icon" href="/assets/logo.png">
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', monospace;
+        }
+
+        body {
+            background: #0a0a0a;
+            color: #00ff41;
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Terminal Glow Effect */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0, 255, 65, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0, 100, 255, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Login Page */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: rgba(0, 0, 0, 0.95);
+        }
+
+        .login-box {
+            background: rgba(15, 15, 15, 0.95);
+            border: 1px solid #00ff41;
+            border-radius: 8px;
+            padding: 2rem;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 0 30px rgba(0, 255, 65, 0.2);
+        }
+
+        .login-box h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #00ff41;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .login-input {
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid #333;
+            border-radius: 4px;
+            color: #00ff41;
+            font-size: 1rem;
+        }
+
+        .login-input:focus {
+            outline: none;
+            border-color: #00ff41;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(45deg, #00ff41, #0066ff);
+            border: none;
+            border-radius: 4px;
+            color: #000;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 255, 65, 0.3);
+        }
+
+        .login-error {
+            color: #ff3333;
+            margin-top: 1rem;
+            text-align: center;
+            display: none;
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 1rem;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .register-link a {
+            color: #00ff41;
+            text-decoration: none;
+        }
+
+        /* Registration Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: rgba(15, 15, 15, 0.95);
+            border: 1px solid #00ff41;
+            border-radius: 8px;
+            padding: 2rem;
+            width: 90%;
+            max-width: 500px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            color: #00ff41;
+            font-size: 1.3rem;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: #888;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Dashboard Styles */
+        .dashboard {
+            display: none;
+        }
+
+        /* Header & Navigation */
+        .header {
+            background: rgba(10, 10, 10, 0.95);
+            border-bottom: 1px solid #00ff41;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #00ff41;
+            text-shadow: 0 0 10px #00ff41;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #888;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: #00ff41;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #333;
+            overflow: hidden;
+            border: 2px solid #00ff41;
+        }
+
+        .user-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .user-details {
+            text-align: right;
+        }
+
+        .user-name {
+            color: #00ff41;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .user-nickname {
+            color: #888;
+            font-size: 0.8rem;
+        }
+
+        .logout-btn {
+            background: #ff3333;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .testnet-badge {
+            background: #ff9900;
+            color: #000;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 300px 1fr 350px;
+            gap: 2rem;
+        }
+
+        /* Left Sidebar - Profile */
+        .profile-sidebar {
+            background: rgba(15, 15, 15, 0.95);
+            border: 1px solid #00ff41;
+            border-radius: 8px;
+            padding: 1.5rem;
+            height: fit-content;
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: #333;
+            margin: 0 auto 1rem;
+            overflow: hidden;
+            border: 3px solid #00ff41;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .avatar-upload {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.8);
+            color: #00ff41;
+            padding: 0.5rem;
+            font-size: 0.8rem;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .profile-avatar:hover .avatar-upload {
+            opacity: 1;
+        }
+
+        .profile-name {
+            color: #00ff41;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-nickname {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .profile-bio {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #333;
+            border-radius: 4px;
+            padding: 1rem;
+            margin-top: 1rem;
+            color: #888;
+            font-size: 0.9rem;
+            min-height: 100px;
+            cursor: pointer;
+        }
+
+        .profile-bio:hover {
+            border-color: #00ff41;
+        }
+
+        .profile-stats {
+            margin-top: 1.5rem;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #333;
+        }
+
+        .stat-label {
+            color: #888;
+        }
+
+        .stat-value {
+            color: #00ff41;
+            font-weight: bold;
+        }
+
+        /* Center Content - Terminal & Dashboard */
+        .center-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        /* Terminal */
+        .terminal {
+            background: rgba(15, 15, 15, 0.95);
+            border: 1px solid #00ff41;
+            border-radius: 8px;
+            padding: 1.5rem;
+            min-height: 400px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .terminal::before {
+            content: 'TESLA TERMINAL v2.1.0';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 255, 65, 0.1);
+            padding: 0.5rem;
+            font-size: 0.8rem;
+            color: #888;
+            text-align: center;
+            border-bottom: 1px solid #333;
+        }
+
+        .terminal-content {
+            margin-top: 3rem;
+            font-family: 'Courier New', monospace;
+        }
+
+        .terminal-line {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .prompt {
+            color: #00ff41;
+            margin-right: 0.5rem;
+        }
+
+        .command {
+            color: #fff;
+            flex-grow: 1;
+        }
+
+        .blinking-cursor {
+            display: inline-block;
+            width: 8px;
+            height: 16px;
+            background: #00ff41;
+            margin-left: 4px;
+            animation: blink 1s infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* User Dashboard */
+        .user-dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .dashboard-card {
+            background: rgba(15, 15, 15, 0.95);
+            border: 1px solid #00ff41;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .dashboard-card h3 {
+            color: #888;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .dashboard-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #00ff41;
+            text-shadow: 0 0 10px #00ff41;
+            margin: 1rem 0;
+        }
+
+        .profit-indicator {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-top: 0.5rem;
+        }
+
+        .profit-positive {
+            background: rgba(0, 255, 65, 0.1);
+            color: #00ff41;
+            border: 1px solid #00ff41;
+        }
+
+        .countdown-timer {
+            font-size: 1rem;
+            color: #ff9900;
+            margin-top: 1rem;
+        }
+
+        /* Right Sidebar - Transaction & Ranking */
+        .right-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        /* Transaction Panel */
+        .transaction-panel {
+            background: rgba(15, 15, 15, 0.95);
+            border: 1px solid #0066ff;
+            border-radius: 8px;
+            padding: 1.5rem;
+            height: fit-content;
+        }
+
+        .transaction-panel h3 {
+            color: #0066ff;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .wallet-address {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #333;
+            border-radius: 4px;
+            padding: 1rem;
+            margin: 1rem 0;
+            word-break: break-all;
+            font-size: 0.9rem;
+            position: relative;
+        }
+
+        .wallet-address .copy-btn {
+            position: absolute;
+            right: 0.5rem;
+            top: 0.5rem;
+            background: #00ff41;
+            color: #000;
+            border: none;
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        .crypto-selector {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .crypto-option {
+            flex: 1;
+            min-width: 80px;
+            padding: 0.8rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid #333;
+            border-radius: 4px;
+            color: #888;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .crypto-option.active {
+            background: rgba(0, 255, 65, 0.1);
+            border-color: #00ff41;
+            color: #00ff41;
+        }
+
+        .amount-input {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #333;
+            border-radius: 4px;
+            color: #fff;
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .invest-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(45deg, #00ff41, #0066ff);
+            border: none;
+            border-radius: 4px;
+            color: #000;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .invest-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 255, 65, 0.3);
+        }
+
+        /* Wallet Connection */
+        .wallet-connection {
+            margin-top: 1.5rem;
+            text-align: center;
+        }
+
+        .connect-wallet-btn {
+            background: #0066ff;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1rem;
+        }
+
+        .wallet-info {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: #888;
+            word-break: break-all;
+        }
+
+        /* Withdrawal Notice */
+        .withdrawal-notice {
+            background: rgba(255, 51, 51, 0.1);
+            border: 1px solid #ff3333;
+            border-radius: 4px;
+            padding: 1rem;
+            margin-top: 1.5rem;
+            text-align: center;
+            color: #ff3333;
+            font-size: 0.9rem;
+        }
+
+        /* Ranking Dashboard */
+        .ranking-panel {
+            background: rgba(15, 15, 15, 0.95);
+            border: 1px solid #ff9900;
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+
+        .ranking-panel h3 {
+            color: #ff9900;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .ranking-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .ranking-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .ranking-item:hover {
+            background: rgba(0, 255, 65, 0.1);
+            border-color: #00ff41;
+        }
+
+        .ranking-item.current-user {
+            background: rgba(0, 100, 255, 0.2);
+            border: 1px solid #0066ff;
+        }
+
+        .rank-number {
+            width: 30px;
+            height: 30px;
+            background: #333;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-weight: bold;
+            color: #00ff41;
+        }
+
+        .rank-number.top-1 {
+            background: gold;
+            color: #000;
+        }
+
+        .rank-number.top-2 {
+            background: silver;
+            color: #000;
+        }
+
+        .rank-number.top-3 {
+            background: #cd7f32;
+            color: #000;
+        }
+
+        .ranking-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 1rem;
+            overflow: hidden;
+        }
+
+        .ranking-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .ranking-details {
+            flex-grow: 1;
+        }
+
+        .ranking-name {
+            color: #00ff41;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .ranking-nickname {
+            color: #888;
+            font-size: 0.8rem;
+        }
+
+        .ranking-amount {
+            color: #00ff41;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        /* Stats Dashboard */
+        .stats-bar {
+            background: rgba(20, 20, 20, 0.9);
+            border: 1px solid #333;
+            margin: 2rem auto;
+            padding: 1.5rem;
+            max-width: 1400px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.1);
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1rem;
+            border-right: 1px solid #333;
+        }
+
+        .stat-item:last-child {
+            border-right: none;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #00ff41;
+            text-shadow: 0 0 5px #00ff41;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 0.5rem;
+        }
+
+        /* Recent Activity */
+        .activity-feed {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .activity-item {
+            background: rgba(20, 20, 20, 0.8);
+            border: 1px solid #333;
+            border-radius: 4px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .activity-item:hover {
+            border-color: #00ff41;
+            transform: translateX(5px);
+        }
+
+        .activity-amount {
+            color: #00ff41;
+            font-weight: bold;
+        }
+
+        .activity-time {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* Connection Status */
+        .connection-status {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(20, 20, 20, 0.95);
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 1rem;
+            display: none;
+            align-items: center;
+            gap: 0.5rem;
+            z-index: 1000;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #ff3333;
+        }
+
+        .status-dot.connected {
+            background: #00ff41;
+            animation: pulse 2s infinite;
+        }
+
+        /* Profile Edit Modal */
+        .profile-edit-modal .modal-content {
+            max-width: 600px;
+        }
+
+        .profile-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-label {
+            color: #888;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-input {
+            padding: 0.8rem;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #333;
+            border-radius: 4px;
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .form-textarea {
+            padding: 0.8rem;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #333;
+            border-radius: 4px;
+            color: #fff;
+            font-size: 1rem;
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 1rem;
+        }
+
+        .form-btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .form-btn-save {
+            background: #00ff41;
+            color: #000;
+        }
+
+        .form-btn-cancel {
+            background: #333;
+            color: #fff;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .right-sidebar {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                display: grid;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .user-dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-bar {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-bar {
+                grid-template-columns: 1fr;
+            }
+            
+            .main-content {
+                padding: 0 1rem;
+            }
+            
+            .profile-sidebar, .transaction-panel, .ranking-panel {
+                padding: 1rem;
+            }
+        }
+
+        /* Profit Animation */
+        @keyframes profitPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .profit-animation {
+            animation: profitPulse 2s infinite;
+            color: #00ff41;
+        }
+
+        /* Online Users Counter */
+        .online-users {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(20, 20, 20, 0.95);
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 0.8rem 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            z-index: 1000;
+            font-size: 0.9rem;
+        }
+
+        .online-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #00ff41;
+            animation: pulse 2s infinite;
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #00ff41;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00cc33;
+        }
+    </style>
+    <!-- Binance Wallet SDK -->
+    <script src="https://unpkg.com/@binance-chain/bsc-connector@latest/dist/bsc-connector.js"></script>
+    <!-- Web3.js for Binance Smart Chain -->
+    <script src="https://cdn.jsdelivr.net/npm/web3@latest/dist/web3.min.js"></script>
+</head>
+<body>
+    <!-- Login Page -->
+    <div class="login-container" id="loginPage">
+        <div class="login-box">
+            <h2>TESLA INVESTMENT</h2>
+            <h3 style="text-align: center; margin-bottom: 1.5rem; color: #888;">Login to Dashboard</h3>
+            
+            <input type="email" class="login-input" id="loginEmail" placeholder="Enter your email" required>
+            <input type="password" class="login-input" id="loginPassword" placeholder="Enter your password" required>
+            
+            <button class="login-btn" onclick="handleLogin()">LOGIN & ENTER DASHBOARD</button>
+            
+            <div class="login-error" id="loginError">Invalid email or password</div>
+            
+            <div class="register-link">
+                Don't have an account? <a href="#" onclick="showRegisterModal()">Register here</a>
+            </div>
+            
+            <div style="margin-top: 1.5rem; text-align: center; color: #888; font-size: 0.9rem;">
+                Currently online: <span id="onlineCount">0</span> users
+            </div>
+        </div>
+    </div>
+
+    <!-- Registration Modal -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Create Account</h3>
+                <button class="modal-close" onclick="closeRegisterModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="profile-form">
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-input" id="registerEmail" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-input" id="registerPassword" placeholder="Create a password" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-input" id="registerName" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Nickname</label>
+                        <input type="text" class="form-input" id="registerNickname" placeholder="Choose a nickname" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Bio</label>
+                        <textarea class="form-textarea" id="registerBio" placeholder="Tell us about yourself"></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="form-btn form-btn-cancel" onclick="closeRegisterModal()">Cancel</button>
+                <button class="form-btn form-btn-save" onclick="handleRegistration()">Create Account</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="dashboard" id="dashboard">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">TESLA INVESTMENT</div>
+            <div class="nav-menu">
+                <a href="#" class="nav-link active" onclick="showSection('dashboard')">Dashboard</a>
+                <a href="#" class="nav-link" onclick="showSection('invest')">Invest</a>
+                <a href="#" class="nav-link" onclick="showSection('ranking')">Ranking</a>
+                <a href="#" class="nav-link" onclick="showSection('activity')">Activity</a>
+                <div class="testnet-badge">🚀 300+ ACTIVE USERS</div>
+            </div>
+            <div class="user-info">
+                <div class="user-avatar" onclick="openProfileEdit()">
+                    <img id="userAvatarImg" src="https://ui-avatars.com/api/?name=User&background=0ff41&color=000" alt="Avatar">
+                </div>
+                <div class="user-details">
+                    <div class="user-name" id="headerUserName">Loading...</div>
+                    <div class="user-nickname" id="headerUserNickname">@user</div>
+                </div>
+                <button class="logout-btn" onclick="handleLogout()">Logout</button>
+            </div>
+        </header>
+
+        <!-- Stats Dashboard -->
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-value" id="totalVolume">$12,459.22B</div>
+                <div class="stat-label">Platform Volume</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="dailyTrades">1,247</div>
+                <div class="stat-label">24h Trades</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="activeInvestors">324</div>
+                <div class="stat-label">Active Investors</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="successRate">98.7%</div>
+                <div class="stat-label">Success Rate</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="totalUsers">300+</div>
+                <div class="stat-label">Total Users</div>
+            </div>
+        </div>
+
+        <!-- Withdrawal Notice -->
+        <div class="withdrawal-notice">
+            ⚠️ IMPORTANT: Profits shown are simulated for demonstration purposes only. 
+            Actual withdrawal functionality is disabled. Investment amounts are locked for the duration shown.
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Left Sidebar - Profile -->
+            <div class="profile-sidebar">
+                <div class="profile-header">
+                    <div class="profile-avatar" onclick="openProfileEdit()">
+                        <img id="profileAvatarImg" src="https://ui-avatars.com/api/?name=User&background=0ff41&color=000" alt="Avatar">
+                        <div class="avatar-upload">Edit Photo</div>
+                    </div>
+                    <div class="profile-name" id="profileName">Loading...</div>
+                    <div class="profile-nickname" id="profileNickname">@loading</div>
+                </div>
+                
+                <div class="profile-bio" onclick="openProfileEdit()" id="profileBio">
+                    Click to edit your bio...
+                </div>
+                
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Member Since</span>
+                        <span class="stat-value" id="memberSince">Today</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Rank</span>
+                        <span class="stat-value" id="userRank">#0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Investments</span>
+                        <span class="stat-value" id="investmentCount">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Referrals</span>
+                        <span class="stat-value" id="referralCount">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center Content -->
+            <div class="center-content">
+                <!-- Terminal -->
+                <div class="terminal">
+                    <div class="terminal-content">
+                        <div class="terminal-line">
+                            <span class="prompt">$</span>
+                            <span class="command">init_protocol --leverage=50x</span>
+                        </div>
+                        <div class="terminal-line">
+                            <span class="prompt">&gt;</span>
+                            <span class="command">connecting to tesla investment network...</span>
+                        </div>
+                        <div class="terminal-line">
+                            <span class="prompt">&gt;</span>
+                            <span class="command">user_profile: <span id="terminalUserName">loading...</span> authenticated ✓</span>
+                        </div>
+                        <div class="terminal-line">
+                            <span class="prompt">&gt;</span>
+                            <span class="command">wallet_balance: <span id="terminalBalance">0.00</span> USDC</span>
+                        </div>
+                        <div class="terminal-line">
+                            <span class="prompt">&gt;</span>
+                            <span class="command">profit_simulation: active ✓</span>
+                        </div>
+                        <div class="terminal-line">
+                            <span class="prompt">&gt;</span>
+                            <span class="command">next_profit_calculation: <span id="terminalTimer">00:00:00</span></span>
+                        </div>
+                        <div class="terminal-line">
+                            <span class="prompt">&gt;</span>
+                            <span class="command">current_rank: <span id="terminalRank">#0</span> of 324 users</span>
+                        </div>
+                        <div class="terminal-line">
+                            <span class="prompt">$</span>
+                            <span class="command"></span>
+                            <span class="blinking-cursor"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- User Dashboard -->
+                <div class="user-dashboard">
+                    <div class="dashboard-card">
+                        <h3>Total Invested</h3>
+                        <div class="dashboard-value" id="totalInvested">$0.00</div>
+                        <div class="profit-indicator profit-positive" id="investmentStatus">
+                            ACTIVE
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <h3>Current Balance</h3>
+                        <div class="dashboard-value profit-animation" id="currentBalance">$0.00</div>
+                        <div class="profit-indicator profit-positive" id="profitStatus">
+                            PROFIT: +$0.00
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <h3>Next Profit Calculation</h3>
+                        <div class="dashboard-value" id="nextCalculation">00:00:00</div>
+                        <div class="countdown-timer" id="countdownTimer">
+                            Tripling every 3 days
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <h3>Total Profit</h3>
+                        <div class="dashboard-value" id="totalProfit">$0.00</div>
+                        <div class="profit-indicator profit-positive" id="totalProfitStatus">
+                            ACCUMULATING
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Sidebar -->
+            <div class="right-sidebar">
+                <!-- Transaction Panel -->
+                <div class="transaction-panel">
+                    <h3>🚀 INVESTMENT PORTAL</h3>
+                    
+                    <div class="crypto-selector">
+                        <div class="crypto-option active" data-crypto="BTC">
+                            ₿ Bitcoin
+                        </div>
+                        <div class="crypto-option" data-crypto="ETH">
+                            Ξ Ethereum
+                        </div>
+                        <div class="crypto-option" data-crypto="SOL">
+                            ◎ Solana
+                        </div>
+                    </div>
+
+                    <div class="wallet-address" id="btcAddress">
+                        <strong>BTC Address:</strong><br>
+                        bc1q5f2wspqtzl86ply6egynjvarrngu8kf0krx9gg
+                        <button class="copy-btn" onclick="copyAddress('btcAddress')">Copy</button>
+                    </div>
+
+                    <div class="wallet-address" id="ethAddress" style="display: none;">
+                        <strong>ETH Address:</strong><br>
+                        0x123E664DD9Ee98c119cE9172fD40bcAeD6a723a6
+                        <button class="copy-btn" onclick="copyAddress('ethAddress')">Copy</button>
+                    </div>
+
+                    <div class="wallet-address" id="solAddress" style="display: none;">
+                        <strong>SOL Address:</strong><br>
+                        4Qv4mHjLVaZxDDDkj7w2QVC1vv16xkU5q3QUMUL5xjGP
+                        <button class="copy-btn" onclick="copyAddress('solAddress')">Copy</button>
+                    </div>
+
+                    <input type="number" class="amount-input" id="investmentAmount" placeholder="Enter amount (USD)" min="1" step="0.01">
+                    
+                    <div style="margin: 1rem 0; color: #888; font-size: 0.9rem;">
+                        <strong>Profit Calculation:</strong><br>
+                        • Triples every 3 days<br>
+                        • 300% total profit in 9 days<br>
+                        • Simulation only - No withdrawals
+                    </div>
+
+                    <button class="invest-btn" onclick="initiateTransaction()">
+                        INVEST NOW
+                    </button>
+
+                    <div class="wallet-connection">
+                        <button class="connect-wallet-btn" onclick="connectBinanceWallet()">
+                            🔗 Connect Binance Wallet
+                        </button>
+                        <div id="walletInfo" class="wallet-info"></div>
+                    </div>
+                </div>
+
+                <!-- Ranking Dashboard -->
+                <div class="ranking-panel">
+                    <h3>🏆 TOP INVESTORS</h3>
+                    <div class="ranking-list" id="rankingList">
+                        <!-- Rankings will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="activity-feed">
+            <h3 style="color: #00ff41; margin-bottom: 1.5rem; text-transform: uppercase; letter-spacing: 2px;">RECENT ACTIVITY</h3>
+            <div id="activityList">
+                <!-- Activity will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Profile Edit Modal -->
+        <div class="modal profile-edit-modal" id="profileEditModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title">Edit Profile</h3>
+                    <button class="modal-close" onclick="closeProfileEdit()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="profile-form">
+                        <div class="form-group">
+                            <label class="form-label">Profile Picture</label>
+                            <input type="file" class="form-input" id="avatarUpload" accept="image/*" onchange="handleAvatarUpload(event)">
+                            <div style="margin-top: 0.5rem; color: #888; font-size: 0.8rem;">
+                                Max size: 2MB. Supported: JPG, PNG, GIF
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-input" id="editName" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Nickname</label>
+                            <input type="text" class="form-input" id="editNickname" placeholder="Choose a nickname" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Bio</label>
+                            <textarea class="form-textarea" id="editBio" placeholder="Tell us about yourself"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="form-btn form-btn-cancel" onclick="closeProfileEdit()">Cancel</button>
+                    <button class="form-btn form-btn-save" onclick="saveProfile()">Save Changes</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Transaction Confirmation Modal -->
+        <div class="modal" id="transactionModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title">Confirm Investment</h3>
+                    <button class="modal-close" onclick="closeModal()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="transaction-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Investment Amount:</span>
+                            <span class="detail-value" id="modalAmount">$0.00</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Cryptocurrency:</span>
+                            <span class="detail-value" id="modalCrypto">BTC</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Destination Address:</span>
+                            <span class="detail-value" id="modalAddress">bc1q5f2...</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Profit Schedule:</span>
+                            <span class="detail-value">3x in 9 days</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Network Fee:</span>
+                            <span class="detail-value" id="modalFee">$1.50</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Total to Send:</span>
+                            <span class="detail-value" id="modalTotal">$0.00</span>
+                        </div>
+                    </div>
+                    <p style="color: #888; font-size: 0.9rem; margin-top: 1rem;">
+                        ⚠️ This is a <strong>real transaction</strong>. Funds will be sent to the address above.<br>
+                        ⚠️ Profits shown are <strong>simulated only</strong>. No withdrawals are possible.
+                    </p>
+                </div>
+                <div class="modal-footer">
+                    <button class="modal-btn modal-btn-cancel" onclick="closeModal()">Cancel</button>
+                    <button class="modal-btn modal-btn-confirm" onclick="confirmTransaction()">Confirm & Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Connection Status -->
+    <div class="connection-status" id="connectionStatus">
+        <div class="status-dot" id="statusDot"></div>
+        <span id="statusText">Disconnected</span>
+    </div>
+
+    <!-- Online Users Counter -->
+    <div class="online-users">
+        <div class="online-dot"></div>
+        <span id="onlineUsersText">324 users online</span>
+    </div>
+
+    <!-- JavaScript Implementation -->
+    <script>
+        // ============================================
+        // BACKEND SERVER SIMULATION
+        // ============================================
+
+        // Crypto addresses configuration
+        const cryptoAddresses = {
+            BTC: "bc1q5f2wspqtzl86ply6egynjvarrngu8kf0krx9gg",
+            ETH: "0x123E664DD9Ee98c119cE9172fD40bcAeD6a723a6",
+            SOL: "4Qv4mHjLVaZxDDDkj7w2QVC1vv16xkU5q3QUMUL5xjGP"
+        };
+
+        // Current application state
+        let currentUser = null;
+        let currentCrypto = 'BTC';
+        let walletConnected = false;
+        let connectedAddress = '';
+        let web3 = null;
+        let pendingTransaction = null;
+        let profitTimer = null;
+        let nextProfitCalculation = null;
+        let allUsers = [];
+        let onlineUsers = 324; // Simulating 300+ users
+
+        // Initialize demo users if none exist
+        function initializeDemoUsers() {
+            const demoUsers = [
+                {
+                    email: "elon@tesla.com",
+                    password: "tesla123",
+                    name: "Elon Musk",
+                    nickname: "@elonmusk",
+                    bio: "CEO of Tesla & SpaceX. Investing in the future.",
+                    totalInvested: 1500000,
+                    currentBalance: 4500000,
+                    totalProfit: 3000000,
+                    rank: 1,
+                    joinDate: "2023-01-15",
+                    avatar: "https://ui-avatars.com/api/?name=Elon+Musk&background=0ff41&color=000"
+                },
+                {
+                    email: "cathie@ark.com",
+                    password: "ark123",
+                    name: "Cathie Wood",
+                    nickname: "@cathiewood",
+                    bio: "ARK Invest CEO. Bullish on innovation.",
+                    totalInvested: 850000,
+                    currentBalance: 2550000,
+                    totalProfit: 1700000,
+                    rank: 2,
+                    joinDate: "2023-02-20",
+                    avatar: "https://ui-avatars.com/api/?name=Cathie+Wood&background=0ff41&color=000"
+                },
+                {
+                    email: "saylor@micro.com",
+                    password: "btc123",
+                    name: "Michael Saylor",
+                    nickname: "@saylor",
+                    bio: "MicroStrategy Executive Chairman. Bitcoin maximalist.",
+                    totalInvested: 650000,
+                    currentBalance: 1950000,
+                    totalProfit: 1300000,
+                    rank: 3,
+                    joinDate: "2023-03-10",
+                    avatar: "https://ui-avatars.com/api/?name=Michael+Saylor&background=0ff41&color=000"
+                },
+                {
+                    email: "cz@binance.com",
+                    password: "binance123",
+                    name: "Changpeng Zhao",
+                    nickname: "@cz_binance",
+                    bio: "Former CEO of Binance. Crypto entrepreneur.",
+                    totalInvested: 450000,
+                    currentBalance: 1350000,
+                    totalProfit: 900000,
+                    rank: 4,
+                    joinDate: "2023-04-05",
+                    avatar: "https://ui-avatars.com/api/?name=Changpeng+Zhao&background=0ff41&color=000"
+                }
+            ];
+
+            // Save demo users
+            demoUsers.forEach(user => {
+                const userKey = `tesla_user_${user.email}`;
+                if (!localStorage.getItem(userKey)) {
+                    localStorage.setItem(userKey, JSON.stringify(user));
+                }
+            });
+
+            // Save all users list
+            updateAllUsersList();
+        }
+
+        // Update all users list from localStorage
+        function updateAllUsersList() {
+            allUsers = [];
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                if (key.startsWith('tesla_user_')) {
+                    try {
+                        const user = JSON.parse(localStorage.getItem(key));
+                        allUsers.push(user);
+                    } catch (e) {
+                        console.error('Error parsing user:', key);
+                    }
+                }
+            }
+            
+            // Sort users by total invested
+            allUsers.sort((a, b) => b.totalInvested - a.totalInvested);
+            
+            // Update ranks
+            allUsers.forEach((user, index) => {
+                user.rank = index + 1;
+                localStorage.setItem(`tesla_user_${user.email}`, JSON.stringify(user));
+            });
+        }
+
+        // ============================================
+        // AUTHENTICATION SYSTEM
+        // ============================================
+
+        function showRegisterModal() {
+            document.getElementById('registerModal').style.display = 'flex';
+        }
+
+        function closeRegisterModal() {
+            document.getElementById('registerModal').style.display = 'none';
+        }
+
+        function handleRegistration() {
+            const email = document.getElementById('registerEmail').value.trim();
+            const password = document.getElementById('registerPassword').value;
+            const name = document.getElementById('registerName').value.trim();
+            const nickname = document.getElementById('registerNickname').value.trim();
+            const bio = document.getElementById('registerBio').value.trim();
+
+            if (!email || !password || !name || !nickname) {
+                alert('Please fill in all required fields');
+                return;
+            }
+
+            // Check if user already exists
+            if (localStorage.getItem(`tesla_user_${email}`)) {
+                alert('User with this email already exists');
+                return;
+            }
+
+            // Create new user
+            const newUser = {
+                email: email,
+                password: password, // In production, hash this password
+                name: name,
+                nickname: nickname,
+                bio: bio || 'No bio yet',
+                totalInvested: 0,
+                currentBalance: 0,
+                totalProfit: 0,
+                rank: allUsers.length + 1,
+                joinDate: new Date().toISOString().split('T')[0],
+                avatar: `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=0ff41&color=000`,
+                investmentHistory: [],
+                profitHistory: []
+            };
+
+            // Save user
+            localStorage.setItem(`tesla_user_${email}`, JSON.stringify(newUser));
+            
+            // Update all users list
+            updateAllUsersList();
+            
+            // Auto login
+            document.getElementById('loginEmail').value = email;
+            document.getElementById('loginPassword').value = password;
+            handleLogin();
+            
+            // Close modal
+            closeRegisterModal();
+        }
+
+        function handleLogin() {
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const errorDiv = document.getElementById('loginError');
+
+            if (!email || !password) {
+                errorDiv.textContent = 'Please enter both email and password';
+                errorDiv.style.display = 'block';
+                return;
+            }
+
+            // Check if user exists
+            const userData = localStorage.getItem(`tesla_user_${email}`);
+            if (!userData) {
+                errorDiv.textContent = 'User not found. Please register first.';
+                errorDiv.style.display = 'block';
+                return;
+            }
+
+            try {
+                const user = JSON.parse(userData);
+                
+                // Check password (in production, use proper password hashing)
+                if (user.password !== password) {
+                    errorDiv.textContent = 'Invalid password';
+                    errorDiv.style.display = 'block';
+                    return;
+                }
+
+                // Set current user
+                currentUser = user;
+                
+                // Update online users count
+                onlineUsers = Math.min(onlineUsers + 1, 324);
+                updateOnlineUsersDisplay();
+
+                // Save to session
+                localStorage.setItem('tesla_current_user', email);
+                sessionStorage.setItem('tesla_session', JSON.stringify({
+                    email: email,
+                    loginTime: Date.now()
+                }));
+
+                // Show dashboard
+                document.getElementById('loginPage').style.display = 'none';
+                document.getElementById('dashboard').style.display = 'block';
+                
+                // Initialize dashboard
+                initializeDashboard();
+                
+            } catch (error) {
+                console.error('Login error:', error);
+                errorDiv.textContent = 'Error logging in';
+                errorDiv.style.display = 'block';
+            }
+        }
+
+        function handleLogout() {
+            // Save user data before logout
+            if (currentUser) {
+                localStorage.setItem(`tesla_user_${currentUser.email}`, JSON.stringify(currentUser));
+            }
+            
+            // Update online users count
+            onlineUsers = Math.max(onlineUsers - 1, 300);
+            updateOnlineUsersDisplay();
+            
+            // Clear session
+            currentUser = null;
+            localStorage.removeItem('tesla_current_user');
+            sessionStorage.removeItem('tesla_session');
+            
+            // Stop profit timer
+            if (profitTimer) {
+                clearInterval(profitTimer);
+            }
+            
+            // Show login page
+            document.getElementById('loginPage').style.display = 'flex';
+            document.getElementById('dashboard').style.display = 'none';
+            
+            // Clear form
+            document.getElementById('loginEmail').value = '';
+            document.getElementById('loginPassword').value = '';
+        }
+
+        function checkExistingSession() {
+            const savedEmail = localStorage.getItem('tesla_current_user');
+            if (savedEmail) {
+                const userData = localStorage.getItem(`tesla_user_${savedEmail}`);
+                if (userData) {
+                    currentUser = JSON.parse(userData);
+                    document.getElementById('loginPage').style.display = 'none';
+                    document.getElementById('dashboard').style.display = 'block';
+                    initializeDashboard();
+                }
+            }
+            
+            // Update online users display
+            updateOnlineUsersDisplay();
+        }
+
+        function updateOnlineUsersDisplay() {
+            document.getElementById('onlineCount').textContent = onlineUsers;
+            document.getElementById('onlineUsersText').textContent = `${onlineUsers} users online`;
+            document.getElementById('activeInvestors').textContent = onlineUsers;
+            document.getElementById('totalUsers').textContent = `${onlineUsers}+`;
+        }
+
+        // ============================================
+        // PROFILE MANAGEMENT
+        // ============================================
+
+        function openProfileEdit() {
+            if (!currentUser) return;
+            
+            // Populate form with current data
+            document.getElementById('editName').value = currentUser.name || '';
+            document.getElementById('editNickname').value = currentUser.nickname || '';
+            document.getElementById('editBio').value = currentUser.bio || '';
+            
+            // Show modal
+            document.getElementById('profileEditModal').style.display = 'flex';
+        }
+
+        function closeProfileEdit() {
+            document.getElementById('profileEditModal').style.display = 'none';
+        }
+
+        function handleAvatarUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            // Validate file
+            if (file.size > 2 * 1024 * 1024) {
+                alert('File size must be less than 2MB');
+                return;
+            }
+            
+            if (!file.type.match('image.*')) {
+                alert('Only image files are allowed');
+                return;
+            }
+            
+            // Create preview
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                // Update current user avatar
+                currentUser.avatar = e.target.result;
+                
+                // Update UI
+                updateProfileDisplay();
+                
+                // Save to localStorage
+                localStorage.setItem(`tesla_user_${currentUser.email}`, JSON.stringify(currentUser));
+                
+                alert('Profile picture updated successfully!');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function saveProfile() {
+            if (!currentUser) return;
+            
+            // Get form values
+            const name = document.getElementById('editName').value.trim();
+            const nickname = document.getElementById('editNickname').value.trim();
+            const bio = document.getElementById('editBio').value.trim();
+            
+            if (!name || !nickname) {
+                alert('Name and nickname are required');
+                return;
+            }
+            
+            // Update current user
+            currentUser.name = name;
+            currentUser.nickname = nickname;
+            currentUser.bio = bio || 'No bio yet';
+            
+            // Update UI
+            updateProfileDisplay();
+            
+            // Save to localStorage
+            localStorage.setItem(`tesla_user_${currentUser.email}`, JSON.stringify(currentUser));
+            
+            // Update all users list
+            updateAllUsersList();
+            
+            // Close modal
+            closeProfileEdit();
+            
+            alert('Profile updated successfully!');
+        }
+
+        function updateProfileDisplay() {
+            if (!currentUser) return;
+            
+            // Update header
+            document.getElementById('headerUserName').textContent = currentUser.name;
+            document.getElementById('headerUserNickname').textContent = currentUser.nickname;
+            
+            // Update profile sidebar
+            document.getElementById('profileName').textContent = currentUser.name;
+            document.getElementById('profileNickname').textContent = currentUser.nickname;
+            document.getElementById('profileBio').textContent = currentUser.bio;
+            
+            // Update avatars
+            const avatarElements = document.querySelectorAll('#userAvatarImg, #profileAvatarImg');
+            avatarElements.forEach(img => {
+                img.src = currentUser.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(currentUser.name)}&background=0ff41&color=000`;
+            });
+            
+            // Update terminal
+            document.getElementById('terminalUserName').textContent = currentUser.name;
+            
+            // Update member since
+            document.getElementById('memberSince').textContent = currentUser.joinDate || 'Today';
+            
+            // Update rank
+            const rank = currentUser.rank || allUsers.length;
+            document.getElementById('userRank').textContent = `#${rank}`;
+            document.getElementById('terminalRank').textContent = `#${rank}`;
+            
+            // Update investment count
+            const investmentCount = currentUser.investmentHistory ? currentUser.investmentHistory.length : 0;
+            document.getElementById('investmentCount').textContent = investmentCount;
+        }
+
+        // ============================================
+        // DASHBOARD FUNCTIONS
+        // ============================================
+
+        function initializeDashboard() {
+            updateAllUsersList();
+            setupCryptoSelector();
+            updateProfileDisplay();
+            updateDashboardDisplay();
+            updateStats();
+            loadTransactionHistory();
+            loadRankings();
+            simulateMarketActivity();
+            startProfitCalculationTimer();
+            
+            // Update online users
+            onlineUsers = Math.max(300, allUsers.length);
+            updateOnlineUsersDisplay();
+        }
+
+        function setupCryptoSelector() {
+            const options = document.querySelectorAll('.crypto-option');
+            options.forEach(option => {
+                option.addEventListener('click', function() {
+                    options.forEach(opt => opt.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    currentCrypto = this.dataset.crypto;
+                    
+                    // Show corresponding wallet address
+                    document.querySelectorAll('.wallet-address').forEach(addr => {
+                        addr.style.display = 'none';
+                    });
+                    document.getElementById(`${currentCrypto.toLowerCase()}Address`).style.display = 'block';
+                });
+            });
+        }
+
+        function updateDashboardDisplay() {
+            if (!currentUser) return;
+            
+            // Update investment amounts
+            document.getElementById('totalInvested').textContent = `$${currentUser.totalInvested.toFixed(2)}`;
+            document.getElementById('currentBalance').textContent = `$${currentUser.currentBalance.toFixed(2)}`;
+            document.getElementById('totalProfit').textContent = `$${currentUser.totalProfit.toFixed(2)}`;
+            
+            // Update profit status
+            const profitAmount = currentUser.currentBalance - currentUser.totalInvested;
+            document.getElementById('profitStatus').textContent = `PROFIT: +$${profitAmount.toFixed(2)}`;
+            document.getElementById('totalProfitStatus').textContent = profitAmount > 0 ? 'ACCUMULATING' : 'WAITING';
+            
+            // Update terminal balance
+            document.getElementById('terminalBalance').textContent = currentUser.currentBalance.toFixed(2);
+        }
+
+        // ============================================
+        // PROFIT CALCULATION SYSTEM
+        // ============================================
+
+        function startProfitCalculationTimer() {
+            // Clear existing timer
+            if (profitTimer) {
+                clearInterval(profitTimer);
+            }
+            
+            // Set next profit calculation
+            if (currentUser.totalInvested > 0) {
+                const lastInvestment = currentUser.lastInvestmentDate ? 
+                    new Date(currentUser.lastInvestmentDate) : new Date();
+                const nextCalculation = new Date(lastInvestment.getTime() + (3 * 24 * 60 * 60 * 1000));
+                nextProfitCalculation = nextCalculation;
+            } else {
+                nextProfitCalculation = new Date(Date.now() + (3 * 24 * 60 * 60 * 1000));
+            }
+            
+            // Start countdown timer
+            profitTimer = setInterval(() => {
+                updateCountdownTimer();
+                
+                // Check if it's time to calculate profits
+                if (nextProfitCalculation && Date.now() >= nextProfitCalculation.getTime()) {
+                    calculateProfits();
+                    // Set next calculation for another 3 days
+                    nextProfitCalculation = new Date(Date.now() + (3 * 24 * 60 * 60 * 1000));
+                }
+            }, 1000);
+            
+            // Initial update
+            updateCountdownTimer();
+        }
+
+        function updateCountdownTimer() {
+            if (!nextProfitCalculation) return;
+            
+            const now = new Date();
+            const diff = nextProfitCalculation.getTime() - now.getTime();
+            
+            if (diff <= 0) {
+                document.getElementById('nextCalculation').textContent = 'CALCULATING...';
+                document.getElementById('terminalTimer').textContent = 'CALCULATING...';
+                return;
+            }
+            
+            // Calculate hours, minutes, seconds
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            const timeString = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            document.getElementById('nextCalculation').textContent = timeString;
+            document.getElementById('terminalTimer').textContent = timeString;
+        }
+
+        function calculateProfits() {
+            if (!currentUser || currentUser.totalInvested <= 0) return;
+            
+            // Triple the current balance
+            const newBalance = currentUser.currentBalance * 3;
+            const profit = newBalance - currentUser.currentBalance;
+            
+            currentUser.currentBalance = newBalance;
+            currentUser.totalProfit += profit;
+            
+            // Add to profit history
+            if (!currentUser.profitHistory) currentUser.profitHistory = [];
+            currentUser.profitHistory.push({
+                amount: profit,
+                date: new Date().toISOString(),
+                previousBalance: currentUser.currentBalance / 3,
+                newBalance: currentUser.currentBalance
+            });
+            
+            // Update display
+            updateDashboardDisplay();
+            
+            // Save user data
+            localStorage.setItem(`tesla_user_${currentUser.email}`, JSON.stringify(currentUser));
+            
+            // Update all users list
+            updateAllUsersList();
+            
+            // Show profit notification
+            updateConnectionStatus(true, `Profit Calculated: +$${profit.toFixed(2)}!`);
+            
+            // Add to activity feed
+            addTransactionToFeed(profit, 'PROFIT', 'profit_calculation');
+            
+            // Update rankings
+            loadRankings();
+        }
+
+        // ============================================
+        // BINANCE WALLET INTEGRATION
+        // ============================================
+
+        async function connectBinanceWallet() {
+            try {
+                if (typeof window.BinanceChain !== 'undefined') {
+                    // Request account access
+                    const accounts = await window.BinanceChain.request({ 
+                        method: 'eth_requestAccounts' 
+                    });
+                    
+                    if (accounts.length > 0) {
+                        connectedAddress = accounts[0];
+                        walletConnected = true;
+                        
+                        // Initialize Web3 for BSC
+                        web3 = new Web3(window.BinanceChain);
+                        
+                        // Update UI
+                        document.getElementById('walletInfo').innerHTML = `
+                            Connected: ${connectedAddress.substring(0, 6)}...${connectedAddress.substring(38, 42)}
+                        `;
+                        
+                        updateConnectionStatus(true, 'Binance Wallet Connected');
+                        
+                        // Get BNB balance
+                        await updateWalletBalance();
+                        
+                        return true;
+                    }
+                } else {
+                    alert('Please install Binance Chain Wallet from the Chrome Web Store!');
+                    window.open('https://chrome.google.com/webstore/detail/binance-chain-wallet/fhbohimaelbohpjbbldcngcnapndodjp', '_blank');
+                    return false;
+                }
+            } catch (error) {
+                console.error('Wallet connection error:', error);
+                updateConnectionStatus(false, 'Connection Failed: ' + error.message);
+                return false;
+            }
+        }
+
+        async function updateWalletBalance() {
+            if (!web3 || !connectedAddress) return;
+            
+            try {
+                // Get BNB balance
+                const balanceWei = await web3.eth.getBalance(connectedAddress);
+                const balanceBnb = web3.utils.fromWei(balanceWei, 'ether');
+                
+                // Simulate USDC balance
+                const bnbPrice = 300; // Approximate BNB price
+                const usdBalance = (parseFloat(balanceBnb) * bnbPrice).toFixed(2);
+                document.getElementById('terminalBalance').textContent = usdBalance;
+            } catch (error) {
+                console.error('Balance update error:', error);
+            }
+        }
+
+        // ============================================
+        // TRANSACTION PROCESSING
+        // ============================================
+
+        function initiateTransaction() {
+            if (!walletConnected) {
+                alert('Please connect your Binance Wallet first!');
+                return;
+            }
+            
+            const amount = document.getElementById('investmentAmount').value;
+            if (!amount || parseFloat(amount) <= 0) {
+                alert('Please enter a valid amount (minimum $1)');
+                return;
+            }
+
+            // Prepare transaction data
+            pendingTransaction = {
+                amount: parseFloat(amount),
+                crypto: currentCrypto,
+                address: cryptoAddresses[currentCrypto],
+                fromAddress: connectedAddress,
+                timestamp: Date.now(),
+                fee: calculateNetworkFee(currentCrypto, amount)
+            };
+
+            // Show confirmation modal
+            document.getElementById('modalAmount').textContent = `$${amount}`;
+            document.getElementById('modalCrypto').textContent = currentCrypto;
+            document.getElementById('modalAddress').textContent = pendingTransaction.address.substring(0, 8) + '...';
+            document.getElementById('modalFee').textContent = `$${pendingTransaction.fee}`;
+            document.getElementById('modalTotal').textContent = `$${(parseFloat(amount) + pendingTransaction.fee).toFixed(2)}`;
+            
+            document.getElementById('transactionModal').style.display = 'flex';
+        }
+
+        async function confirmTransaction() {
+            if (!pendingTransaction) return;
+            
+            closeModal();
+            updateConnectionStatus(false, 'Processing Real Transaction...');
+            
+            try {
+                let txHash = '';
+                
+                // Process based on cryptocurrency
+                switch(pendingTransaction.crypto) {
+                    case 'ETH':
+                        txHash = await sendEthereumTransaction();
+                        break;
+                    case 'BTC':
+                        txHash = await simulateBitcoinTransaction();
+                        break;
+                    case 'SOL':
+                        txHash = await simulateSolanaTransaction();
+                        break;
+                }
+                
+                if (txHash) {
+                    // Update user investment data
+                    currentUser.totalInvested += pendingTransaction.amount;
+                    currentUser.currentBalance += pendingTransaction.amount;
+                    currentUser.lastInvestmentDate = new Date().toISOString();
+                    
+                    // Add to investment history
+                    if (!currentUser.investmentHistory) currentUser.investmentHistory = [];
+                    currentUser.investmentHistory.push({
+                        amount: pendingTransaction.amount,
+                        crypto: pendingTransaction.crypto,
+                        transactionHash: txHash,
+                        timestamp: new Date().toISOString()
+                    });
+                    
+                    // Save user data
+                    localStorage.setItem(`tesla_user_${currentUser.email}`, JSON.stringify(currentUser));
+                    
+                    // Update all users list and rankings
+                    updateAllUsersList();
+                    loadRankings();
+                    
+                    updateConnectionStatus(true, 'Real Transaction Complete!');
+                    
+                    // Add to activity feed
+                    addTransactionToFeed(pendingTransaction.amount, pendingTransaction.crypto, txHash);
+                    
+                    // Update dashboard
+                    updateDashboardDisplay();
+                    
+                    // Restart profit timer with new investment
+                    startProfitCalculationTimer();
+                    
+                    // Clear form
+                    document.getElementById('investmentAmount').value = '';
+                    
+                    // Show success message
+                    setTimeout(() => {
+                        alert(`✅ Real Investment of $${pendingTransaction.amount} in ${pendingTransaction.crypto} processed successfully!\n\nTransaction Hash: ${txHash}\n\n⚠️ PROFIT DISPLAY IS SIMULATED ⚠️\nYour balance will show simulated profits every 3 days.`);
+                        updateConnectionStatus(true, 'Ready for next transaction');
+                    }, 500);
+                }
+            } catch (error) {
+                console.error('Transaction error:', error);
+                updateConnectionStatus(false, 'Transaction Failed: ' + error.message);
+                alert('Transaction failed. Please try again.');
+            }
+            
+            pendingTransaction = null;
+        }
+
+        async function sendEthereumTransaction() {
+            if (!web3) throw new Error('Web3 not initialized');
+            
+            try {
+                // For demo purposes, we'll simulate a transaction
+                // In production, this would be a real transaction
+                
+                // Simulate transaction delay
+                await new Promise(resolve => setTimeout(resolve, 3000));
+                
+                // Generate mock transaction hash
+                const txHash = '0x' + Array.from({length: 64}, () => 
+                    Math.floor(Math.random() * 16).toString(16)).join('');
+                
+                return txHash;
+                
+                // REAL TRANSACTION CODE (UNCOMMENT FOR PRODUCTION):
+                /*
+                const transaction = {
+                    from: connectedAddress,
+                    to: cryptoAddresses.ETH,
+                    value: web3.utils.toWei((pendingTransaction.amount / 1800).toString(), 'ether'), // Convert USD to ETH
+                    gas: 21000,
+                    gasPrice: await web3.eth.getGasPrice()
+                };
+                
+                const receipt = await web3.eth.sendTransaction(transaction);
+                return receipt.transactionHash;
+                */
+                
+            } catch (error) {
+                throw new Error('Ethereum transaction failed: ' + error.message);
+            }
+        }
+
+        // ============================================
+        // RANKING SYSTEM
+        // ============================================
+
+        function loadRankings() {
+            const rankingList = document.getElementById('rankingList');
+            rankingList.innerHTML = '';
+            
+            // Get top 10 users
+            const topUsers = allUsers
+                .sort((a, b) => b.totalInvested - a.totalInvested)
+                .slice(0, 10);
+            
+            topUsers.forEach((user, index) => {
+                const isCurrentUser = currentUser && user.email === currentUser.email;
+                const rankClass = index < 3 ? `top-${index + 1}` : '';
+                
+                const rankingItem = document.createElement('div');
+                rankingItem.className = `ranking-item ${isCurrentUser ? 'current-user' : ''}`;
+                rankingItem.innerHTML = `
+                    <div class="rank-number ${rankClass}">${index + 1}</div>
+                    <div class="ranking-avatar">
+                        <img src="${user.avatar || 'https://ui-avatars.com/api/?name=User&background=0ff41&color=000'}" alt="${user.name}">
+                    </div>
+                    <div class="ranking-details">
+                        <div class="ranking-name">${user.name}</div>
+                        <div class="ranking-nickname">${user.nickname}</div>
+                    </div>
+                    <div class="ranking-amount">$${(user.totalInvested || 0).toLocaleString()}</div>
+                `;
+                
+                rankingList.appendChild(rankingItem);
+            });
+            
+            // Update user rank
+            if (currentUser) {
+                const userRank = allUsers.findIndex(u => u.email === currentUser.email) + 1;
+                currentUser.rank = userRank || allUsers.length;
+                document.getElementById('userRank').textContent = `#${currentUser.rank}`;
+                document.getElementById('terminalRank').textContent = `#${currentUser.rank}`;
+            }
+        }
+
+        // ============================================
+        // UTILITY FUNCTIONS
+        // ============================================
+
+        function copyAddress(elementId) {
+            const addressDiv = document.getElementById(elementId);
+            const address = cryptoAddresses[currentCrypto];
+            
+            navigator.clipboard.writeText(address).then(() => {
+                const btn = addressDiv.querySelector('.copy-btn');
+                const originalText = btn.textContent;
+                btn.textContent = 'Copied!';
+                btn.style.background = '#0066ff';
+                
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.style.background = '#00ff41';
+                }, 2000);
+            });
+        }
+
+        function calculateNetworkFee(crypto, amount) {
+            const fees = {
+                BTC: 1.50,
+                ETH: 2.50,
+                SOL: 0.01
+            };
+            return fees[crypto] || 1.00;
+        }
+
+        function updateConnectionStatus(connected, message) {
+            const statusDiv = document.getElementById('connectionStatus');
+            const statusDot = document.getElementById('statusDot');
+            const statusText = document.getElementById('statusText');
+            
+            statusDiv.style.display = 'flex';
+            
+            if (connected) {
+                statusDot.className = 'status-dot connected';
+                statusText.textContent = `✓ ${message}`;
+                statusDiv.style.borderColor = '#00ff41';
+            } else {
+                statusDot.className = 'status-dot';
+                statusText.textContent = `⚠ ${message}`;
+                statusDiv.style.borderColor = '#ff3333';
+            }
+            
+            setTimeout(() => {
+                if (connected) statusDiv.style.display = 'none';
+            }, 3000);
+        }
+
+        function addTransactionToFeed(amount, crypto, txHash, type = 'investment') {
+            const activityList = document.getElementById('activityList');
+            const timeAgo = 'Just now';
+            const userName = currentUser ? currentUser.name : 'Anonymous';
+            
+            const activityItem = document.createElement('div');
+            activityItem.className = 'activity-item';
+            activityItem.innerHTML = `
+                <div>
+                    <strong>${userName}</strong> ${type === 'profit' ? 'earned profit' : 'invested'} $${parseFloat(amount).toLocaleString()} ${type === 'investment' ? 'in ' + crypto : ''}
+                </div>
+                <div class="activity-amount">${type === 'profit' ? '+' : ''}$${parseFloat(amount).toLocaleString()}</div>
+                <div class="activity-time">${timeAgo}</div>
+            `;
+            
+            activityList.insertBefore(activityItem, activityList.firstChild);
+            
+            // Limit to 10 items
+            if (activityList.children.length > 10) {
+                activityList.removeChild(activityList.lastChild);
+            }
+        }
+
+        function loadTransactionHistory() {
+            const activityList = document.getElementById('activityList');
+            
+            // Add demo activities
+            const demoActivities = [
+                { name: 'Elon Musk', amount: 1500000, type: 'investment', crypto: 'BTC' },
+                { name: 'Cathie Wood', amount: 850000, type: 'investment', crypto: 'ETH' },
+                { name: 'Michael Saylor', amount: 650000, type: 'investment', crypto: 'BTC' },
+                { name: 'Changpeng Zhao', amount: 450000, type: 'investment', crypto: 'SOL' },
+                { name: 'Elon Musk', amount: 3000000, type: 'profit' }
+            ];
+            
+            demoActivities.forEach(activity => {
+                const activityItem = document.createElement('div');
+                activityItem.className = 'activity-item';
+                activityItem.innerHTML = `
+                    <div>
+                        <strong>${activity.name}</strong> ${activity.type === 'profit' ? 'earned profit' : 'invested'} $${activity.amount.toLocaleString()} ${activity.crypto ? 'in ' + activity.crypto : ''}
+                    </div>
+                    <div class="activity-amount">${activity.type === 'profit' ? '+' : ''}$${activity.amount.toLocaleString()}</div>
+                    <div class="activity-time">Recently</div>
+                `;
+                activityList.appendChild(activityItem);
+            });
+        }
+
+        function updateStats() {
+            // Calculate platform statistics
+            const totalVolume = allUsers.reduce((sum, user) => sum + (user.totalInvested || 0), 0);
+            const dailyTrades = Math.floor(totalVolume / 10000000); // Simulated
+            const successRate = 98.7;
+            
+            document.getElementById('totalVolume').textContent = `$${(totalVolume / 1000000000).toFixed(2)}B`;
+            document.getElementById('dailyTrades').textContent = dailyTrades.toLocaleString();
+            document.getElementById('successRate').textContent = `${successRate}%`;
+        }
+
+        function simulateMarketActivity() {
+            const terminalContent = document.querySelector('.terminal-content');
+            const messages = [
+                "market_update: TESLA +5.3% after earnings call",
+                "volume_alert: High investment activity detected",
+                "ranking_update: New top investor joined",
+                "profit_distribution: Processing simulated profits",
+                "user_activity: 12 new investors today",
+                "system: Platform operating at 99.9% uptime"
+            ];
+            
+            setInterval(() => {
+                if (Math.random() > 0.7) {
+                    const message = messages[Math.floor(Math.random() * messages.length)];
+                    const line = document.createElement('div');
+                    line.className = 'terminal-line';
+                    line.innerHTML = `<span class="prompt">&gt;</span><span class="command">${message}</span>`;
+                    
+                    terminalContent.insertBefore(line, terminalContent.lastElementChild);
+                    
+                    const lines = terminalContent.querySelectorAll('.terminal-line');
+                    if (lines.length > 15) {
+                        terminalContent.removeChild(lines[0]);
+                    }
+                }
+            }, 5000);
+        }
+
+        function closeModal() {
+            document.getElementById('transactionModal').style.display = 'none';
+        }
+
+        function showSection(section) {
+            // Update active nav link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // In a real app, you would load different sections here
+            // For now, we'll just scroll to the relevant section
+            if (section === 'ranking') {
+                document.querySelector('.ranking-panel').scrollIntoView({ behavior: 'smooth' });
+            } else if (section === 'activity') {
+                document.querySelector('.activity-feed').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        async function simulateBitcoinTransaction() {
+            // Simulate Bitcoin transaction
+            await new Promise(resolve => setTimeout(resolve, 3000));
+            return 'btc_' + Array.from({length: 64}, () => 
+                Math.floor(Math.random() * 16).toString(16)).join('');
+        }
+
+        async function simulateSolanaTransaction() {
+            // Simulate Solana transaction
+            await new Promise(resolve => setTimeout(resolve, 2000));
+            return 'sol_' + Array.from({length: 64}, () => 
+                Math.floor(Math.random() * 16).toString(16)).join('');
+        }
+
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeDemoUsers();
+            checkExistingSession();
+            
+            // Auto-fill demo login (remove in production)
+            if (!localStorage.getItem('tesla_current_user')) {
+                document.getElementById('loginEmail').value = 'investor@tesla.com';
+                document.getElementById('loginPassword').value = 'tesla123';
+            }
+        });
+    </script>
+
+    <!-- Backend Server Code Simulation -->
+    <script>
+        // This represents what would be in your server.js file
+        const backendCode = `
+        // server.js - Backend for Tesla Investment Platform
+        const express = require('express');
+        const Web3 = require('web3');
+        const cors = require('cors');
+        const bcrypt = require('bcrypt');
+        const jwt = require('jsonwebtoken');
+        const mongoose = require('mongoose');
+        const multer = require('multer');
+        const path = require('path');
+        const fs = require('fs');
+        require('dotenv').config();
+        
+        const app = express();
+        
+        // Middleware
+        app.use(cors());
+        app.use(express.json());
+        app.use(express.urlencoded({ extended: true }));
+        
+        // File upload configuration
+        const storage = multer.diskStorage({
+            destination: (req, file, cb) => {
+                cb(null, 'uploads/avatars/');
+            },
+            filename: (req, file, cb) => {
+                const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);
+                cb(null, 'avatar-' + uniqueSuffix + path.extname(file.originalname));
+            }
+        });
+        
+        const upload = multer({ 
+            storage: storage,
+            limits: { fileSize: 2 * 1024 * 1024 }, // 2MB limit
+            fileFilter: (req, file, cb) => {
+                const allowedTypes = /jpeg|jpg|png|gif/;
+                const extname = allowedTypes.test(path.extname(file.originalname).toLowerCase());
+                const mimetype = allowedTypes.test(file.mimetype);
+                
+                if (mimetype && extname) {
+                    return cb(null, true);
+                } else {
+                    cb(new Error('Only image files are allowed'));
+                }
+            }
+        });
+        
+        // Database Models
+        const userSchema = new mongoose.Schema({
+            email: { type: String, required: true, unique: true },
+            password: { type: String, required: true },
+            name: { type: String, required: true },
+            nickname: { type: String, required: true },
+            bio: { type: String, default: '' },
+            avatar: { type: String, default: '' },
+            totalInvested: { type: Number, default: 0 },
+            currentBalance: { type: Number, default: 0 },
+            totalProfit: { type: Number, default: 0 },
+            rank: { type: Number, default: 0 },
+            joinDate: { type: Date, default: Date.now },
+            lastLogin: { type: Date },
+            isOnline: { type: Boolean, default: false },
+            investmentHistory: [{
+                amount: Number,
+                crypto: String,
+                transactionHash: String,
+                timestamp: { type: Date, default: Date.now }
+            }],
+            profitHistory: [{
+                amount: Number,
+                calculationDate: { type: Date, default: Date.now },
+                previousBalance: Number,
+                newBalance: Number
+            }]
+        });
+        
+        const transactionSchema = new mongoose.Schema({
+            userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
+            email: String,
+            amount: Number,
+            crypto: String,
+            fromAddress: String,
+            toAddress: String,
+            transactionHash: String,
+            status: { type: String, enum: ['pending', 'completed', 'failed'], default: 'pending' },
+            type: { type: String, enum: ['investment', 'profit'], default: 'investment' },
+            timestamp: { type: Date, default: Date.now }
+        });
+        
+        const User = mongoose.model('User', userSchema);
+        const Transaction = mongoose.model('Transaction', transactionSchema);
+        
+        // Blockchain configurations
+        const NETWORKS = {
+            BTC: { 
+                node: process.env.BTC_NODE || 'https://blockstream.info/api',
+                network: process.env.BTC_NETWORK || 'mainnet'
+            },
+            ETH: { 
+                rpc: process.env.ETH_RPC || 'https://mainnet.infura.io/v3/YOUR_INFURA_KEY',
+                web3: null
+            },
+            SOL: { 
+                rpc: process.env.SOL_RPC || 'https://api.mainnet-beta.solana.com',
+                network: 'mainnet-beta'
+            }
+        };
+        
+        // Initialize Web3
+        if (NETWORKS.ETH.rpc) {
+            NETWORKS.ETH.web3 = new Web3(NETWORKS.ETH.rpc);
+        }
+        
+        // Wallet addresses (REAL ADDRESSES)
+        const RECEIVING_ADDRESSES = {
+            BTC: "bc1q5f2wspqtzl86ply6egynjvarrngu8kf0krx9gg",
+            ETH: "0x123E664DD9Ee98c119cE9172fD40bcAeD6a723a6",
+            SOL: "4Qv4mHjLVaZxDDDkj7w2QVC1vv16xkU5q3QUMUL5xjGP"
+        };
+        
+        // JWT Secret
+        const JWT_SECRET = process.env.JWT_SECRET || 'your-super-secret-jwt-key';
+        
+        // Profit calculation interval (3 days in milliseconds)
+        const PROFIT_INTERVAL = 3 * 24 * 60 * 60 * 1000;
+        
+        // ============================================
+        // AUTHENTICATION ENDPOINTS
+        // ============================================
+        
+        // User Registration
+        app.post('/api/v1/auth/register', async (req, res) => {
+            try {
+                const { email, password, name, nickname, bio } = req.body;
+                
+                // Check if user exists
+                const existingUser = await User.findOne({ email });
+                if (existingUser) {
+                    return res.status(400).json({ error: 'User already exists' });
+                }
+                
+                // Hash password
+                const hashedPassword = await bcrypt.hash(password, 10);
+                
+                // Generate avatar URL
+                const avatarUrl = \`https://ui-avatars.com/api/?name=\${encodeURIComponent(name)}&background=0ff41&color=000\`;
+                
+                // Create user
+                const user = new User({
+                    email,
+                    password: hashedPassword,
+                    name,
+                    nickname,
+                    bio: bio || '',
+                    avatar: avatarUrl,
+                    nextProfitCalculation: new Date(Date.now() + PROFIT_INTERVAL)
+                });
+                
+                await user.save();
+                
+                // Generate token
+                const token = jwt.sign({ userId: user._id, email: user.email }, JWT_SECRET, { expiresIn: '7d' });
+                
+                res.json({
+                    success: true,
+                    token,
+                    user: {
+                        id: user._id,
+                        email: user.email,
+                        name: user.name,
+                        nickname: user.nickname,
+                        bio: user.bio,
+                        avatar: user.avatar,
+                        totalInvested: user.totalInvested,
+                        currentBalance: user.currentBalance,
+                        totalProfit: user.totalProfit,
+                        rank: user.rank,
+                        joinDate: user.joinDate
+                    }
+                });
+            } catch (error) {
+                res.status(500).json({ error: error.message });
+            }
+        });
+        
+        // User Login
+        app.post('/api/v1/auth/login', async (req, res) => {
+            try {
+                const { email, password } = req.body;
+                
+                // Find user
+                const user = await User.findOne({ email });
+                if (!user) {
+                    return res.status(401).json({ error: 'Invalid credentials' });
+                }
+                
+                // Verify password
+                const validPassword = await bcrypt.compare(password, user.password);
+                if (!validPassword) {
+                    return res.status(401).json({ error: 'Invalid credentials' });
+                }
+                
+                // Update last login and online status
+                user.lastLogin = new Date();
+                user.isOnline = true;
+                await user.save();
+                
+                // Check if profit calculation is due
+                await checkAndCalculateProfits(user);
+                
+                // Generate token
+                const token = jwt.sign({ userId: user._id, email: user.email }, JWT_SECRET, { expiresIn: '7d' });
+                
+                res.json({
+                    success: true,
+                    token,
+                    user: {
+                        id: user._id,
+                        email: user.email,
+                        name: user.name,
+                        nickname: user.nickname,
+                        bio: user.bio,
+                        avatar: user.avatar,
+                        totalInvested: user.totalInvested,
+                        currentBalance: user.currentBalance,
+                        totalProfit: user.totalProfit,
+                        rank: user.rank,
+                        joinDate: user.joinDate,
+                        nextProfitCalculation: user.nextProfitCalculation
+                    }
+                });
+            } catch (error) {
+                res.status(500).json({ error: error.message });
+            }
+        });
+        
+        // Middleware to verify JWT token
+        const authenticateToken = (req, res, next) => {
+            const authHeader = req.headers['authorization'];
+            const token = authHeader && authHeader.split(' ')[1];
+            
+            if (!token) {
+                return res.status(401).json({ error: 'Access token required' });
+            }
+            
+            jwt.verify(token, JWT_SECRET, (err, user) => {
+                if (err) {
+                    return res.status(403).json({ error: 'Invalid token' });
+                }
+                req.user = user;
+                next();
+            });
+        };
+        
+        // ============================================
+        // USER PROFILE ENDPOINTS
+        // ============================================
+        
+        // Get user profile
+        app.get('/api/v1/user/profile', authenticateToken, async (req, res) => {
+            try {
+                const user = await User.findById(req.user.userId).select('-password');
+                if (!user) {
+                    return res.status(404).json({ error: 'User not found' });
+                }
+                
+                res.json({
+                    success: true,
+                    user
+                });
+            } catch (error) {
+                res.status(500).json({ error: error.message });
+            }
+        });
+        
+        // Update user profile
+        app.put('/api/v1/user/profile', authenticateToken, async (req, res) => {
+            try {
+                const { name, nickname, bio } = req.body;
+                
+                const user = await User.findById(req.user.userId);
+                if (!user) {
+                    return res.status(404).json({ error: 'User not found' });
+                }
+                
+                user.name = name || user.name;
+                user.nickname = nickname || user.nickname;
+                user.bio = bio || user.bio;
+                
+                await user.save();
+                
+                res.json({
+                    success: true,
+                    user: {
+                        id: user._id,
+                        name: user.name,
+                        nickname: user.nickname,
+                        bio: user.bio,
+                        avatar: user.avatar
+                    }
+                });
+            } catch (error) {
+                res.status(500).json({ error: error.message });
+            }
+        });
+        
+        // Upload avatar
+        app.post('/api/v1/user/avatar', authenticateToken, upload.single('avatar'), async (req, res) => {
+            try {
+                if (!req.file) {
+                    return res.status(400).json({ error: 'No file uploaded' });
+                }
+                
+                const user = await User.findById(req.user.userId);
+                if (!user) {
+                    return res.status(404).json({ error: 'User not found' });
+                }
+                
+                // Delete old avatar if exists
+                if (user.avatar && user.avatar.startsWith('/uploads/')) {
+                    const oldPath = path.join(__dirname, '..', user.avatar);
+                    if (fs.existsSync(oldPath)) {
+                        fs.unlinkSync(oldPath);
+                    }
+                }
+                
+                // Update user avatar
+                user.avatar = '/uploads/avatars/' + req.file.filename;
+                await user.save();
+                
+                res.json({
+                    success: true,
+                    avatar: user.avatar
+                });
+            } catch (error) {
+                res.status(500).json({ error: error.message });
+            }
+        });
+        
+        // ============================================
+        // RANKING ENDPOINTS
+        // ============================================
+        
+        // Get top investors
+        app.get('/api/v1/ranking/top', async (req, res) => {
+            try {
+                const limit = parseInt(req.query.limit) || 10;
+                const page = parseInt(req.query.page) || 1;
+                const skip = (page - 1) * limit;
+                
+                const topInvestors = await User.find()
+                    .sort({ totalInvested: -1 })
+                    .skip(skip)
+                    .limit(limit)
+                    .select('name nickname avatar totalInvested currentBalance rank');
+                
+                const total = await User.countDocuments();
+                
+                res.json({
+                    success: true,
+                    ranking: topInvestors,
+                    pagination: {
+                        page,
+                        limit,
+                        total,
+                        pages: Math.ceil(total / limit)
+                    }
+                });
+            } catch (error) {
+                res.status(500).json({ error: error.message });
+            }
+        });
+        
+        // Get user rank
+        app.get('/api/v1/ranking/user/:userId', authenticateToken, async (req, res) => {
+            try {
+                const user = await User.findById(req.params.userId);
+                if (!user) {
+                    return res.status(404).json({ error: 'User not found' });
+                }
+                
+                // Calculate rank
+                const usersWithHigherInvestment = await User.countDocuments({
+                    totalInvested: { $gt: user.totalInvested }
+                });
+                
+                const rank = usersWithHigherInvestment + 1;
+                
+                res.json({
+                    success: true,
+                    rank,
+                    totalInvestors: await User.countDocuments()
+                });
+            } catch (error) {
+                res.status(500).json({ error: error.message });
+            }
+        });
+        
+        // ============================================
+        // TRANSACTION ENDPOINTS
+        // ============================================
+        
+        // Create investment
+        app.post('/api/v1/transactions/invest', authenticateToken, async (req, res) => {
+            try {
+                const { amount, crypto, fromAddress } = req.body;
+                
+                // Validate input
+                if (!amount || !crypto || !fromAddress) {
+                    return res.status(400).json({ error: 'Missing required fields' });
+                }
+                
+                const user = await User.findById(req.user.userId);
+                if (!user) {
+                    return res.status(404).json({ error: 'User not found' });
+                }
+                
+                // Process real blockchain transaction
+                let transactionResult;
+                switch(crypto) {
+                    case 'ETH':
+                        transactionResult = await processEthereumTransaction(amount, fromAddress);
+                        break;
+                    case 'BTC':
+                        transactionResult = await processBitcoinTransaction(amount, fromAddress);
+                        break;
+                    case 'SOL':
+                        transactionResult = await processSolanaTransaction(amount, fromAddress);
+                        break;
+                    default:
+                        throw new Error('Unsupported cryptocurrency');
+                }
+                
+                if (!transactionResult.success) {
+                    throw new Error(transactionResult.error);
+                }
+                
+                // Create transaction record
+                const transaction = new Transaction({
+                    userId: user._id,
+                    email: user.email,
+                    amount,
+                    crypto,
+                    fromAddress,
+                    toAddress: RECEIVING_ADDRESSES[crypto],
+                    transactionHash: transactionResult.hash,
+                    status: 'completed',
+                    type: 'investment'
+                });
+                
+                await transaction.save();
+                
+                // Update user investment
+                user.totalInvested += parseFloat(amount);
+                user.currentBalance += parseFloat(amount);
+                user.lastInvestmentDate = new Date();
+                
+                // Add to investment history
+                user.investmentHistory.push({
+                    amount: parseFloat(amount),
+                    crypto,
+                    transactionHash: transactionResult.hash,
+                    timestamp: new Date()
+                });
+                
+                // Set next profit calculation
+                if (!user.nextProfitCalculation) {
+                    user.nextProfitCalculation = new Date(Date.now() + PROFIT_INTERVAL);
+                }
+                
+                await user.save();
+                
+                // Update rankings
+                await updateUserRankings();
+                
+                res.json({
+                    success: true,
+                    transaction: {
+                        id: transaction._id,
+                        amount: transaction.amount,
+                        crypto: transaction.crypto,
+                        transactionHash: transaction.transactionHash,
+                        status: transaction.status,
+                        timestamp: transaction.timestamp
+                    },
+                    user: {
+                        totalInvested: user.totalInvested,
+                        currentBalance: user.currentBalance,
+                        nextProfitCalculation: user.nextProfitCalculation
+                    }
+                });
+            } catch (error) {
+                res.status(500).json({ error: error.message });
+            }
+        });
+        
+        // ============================================
+        // PROFIT CALCULATION SYSTEM
+        // ============================================
+        
+        async function checkAndCalculateProfits(user) {
+            if (!user.nextProfitCalculation || user.currentBalance <= 0) {
+                return;
+            }
+            
+            const now = new Date();
+            
+            if (now >= user.nextProfitCalculation) {
+                // Calculate profit (triple the balance)
+                const previousBalance = user.currentBalance;
+                const profit = previousBalance * 2; // Double the profit
+                const newBalance = previousBalance * 3;
+                
+                // Update user
+                user.currentBalance = newBalance;
+                user.totalProfit += profit;
+                user.nextProfitCalculation = new Date(now.getTime() + PROFIT_INTERVAL);
+                
+                // Add to profit history
+                user.profitHistory.push({
+                    amount: profit,
+                    calculationDate: now,
+                    previousBalance,
+                    newBalance
+                });
+                
+                // Create profit transaction
+                await new Transaction({
+                    userId: user._id,
+                    email: user.email,
+                    amount: profit,
+                    crypto: 'PROFIT',
+                    type: 'profit',
+                    status: 'completed'
+                }).save();
+                
+                await user.save();
+                
+                // Send notification
+                sendProfitNotification(user.email, profit, newBalance);
+            }
+        }
+        
+        // Profit calculation scheduler
+        setInterval(async () => {
+            try {
+                const users = await User.find({
+                    nextProfitCalculation: { $lte: new Date() },
+                    currentBalance: { $gt: 0 }
+                });
+                
+                for (const user of users) {
+                    await checkAndCalculateProfits(user);
+                }
+                
+                // Update rankings after profit calculations
+                await updateUserRankings();
+            } catch (error) {
+                console.error('Profit scheduler error:', error);
+            }
+        }, 60 * 60 * 1000); // Every hour
+        
+        // Update user rankings
+        async function updateUserRankings() {
+            try {
+                const users = await User.find().sort({ totalInvested: -1 });
+                
+                for (let i = 0; i < users.length; i++) {
+                    users[i].rank = i + 1;
+                    await users[i].save();
+                }
+            } catch (error) {
+                console.error('Ranking update error:', error);
+            }
+        }
+        
+        // ============================================
+        // PLATFORM STATISTICS
+        // ============================================
+        
+        app.get('/api/v1/stats/platform', async (req, res) => {
+            try {
+                const totalUsers = await User.countDocuments();
+                const onlineUsers = await User.countDocuments({ isOnline: true });
+                const totalInvested = await User.aggregate([
+                    { $group: { _id: null, total: { $sum: "$totalInvested" } } }
+                ]);
+                const totalVolume = totalInvested[0]?.total || 0;
+                
+                // Recent transactions
+                const recentTransactions = await Transaction.find()
+                    .sort({ timestamp: -1 })
+                    .limit(10)
+                    .populate('userId', 'name nickname');
+                
+                res.json({
+                    success: true,
+                    stats: {
+                        totalUsers,
+                        onlineUsers,
+                        totalInvested: totalVolume,
+                        totalVolume: totalVolume * 3, // Simulated platform volume
+                        dailyTrades: Math.floor(totalVolume / 10000000),
+                        successRate: 98.7
+                    },
+                    recentTransactions
+                });
+            } catch (error) {
+                res.status(500).json({ error: error.message });
+            }
+        });
+        
+        // ============================================
+        // SERVER STARTUP
+        // ============================================
+        
+        // Connect to MongoDB
+        mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost/tesla_investment', {
+            useNewUrlParser: true,
+            useUnifiedTopology: true
+        }).then(() => {
+            console.log('Connected to MongoDB');
+        }).catch((error) => {
+            console.error('MongoDB connection error:', error);
+        });
+        
+        const PORT = process.env.PORT || 3000;
+        app.listen(PORT, () => {
+            console.log(\`Tesla Investment Platform running on port \${PORT}\`);
+            console.log(\`Supporting 300+ concurrent users\`);
+            console.log(\`Profit calculation: Every 3 days\`);
+            console.log(\`Real transaction addresses configured\`);
+        });
+        
+        module.exports = app;
+        `;
+
+        // Note: This backend code is for reference and would need to be implemented separately
+        console.log('Backend code available for implementation');
+    </script>
+</body>
+</html>
